@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; width: 280px; padding: 12px; margin: 0; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    header img { width: 24px; height: 24px; }
+    h1 { font-size: 16px; margin: 0; }
+    .ver { font-size: 11px; color: #888; margin-inline-start: auto; }
+    #title { font-size: 12px; color: #555; margin-bottom: 10px; word-break: break-word; }
+    button { width: 100%; padding: 9px; margin-bottom: 8px; font-size: 14px;
+             border: none; border-radius: 6px; cursor: pointer; color: #fff; text-align: center; }
+    button small { display: block; font-size: 11px; opacity: .85; }
+    #mp3 { background: #e50914; }
+    #original { background: #2e7d32; }
+    #video { background: #1565c0; }
+    #stop  { background: #555; display: none; }
+    button:disabled { background: #999; cursor: default; }
+    .row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+    select { flex: 1; padding: 4px; font-size: 13px; }
+    #status { font-size: 13px; min-height: 18px; }
+    .note { font-size: 11px; color: #777; margin-top: 6px; }
+    .err { color: #c62828; }
+  </style>
+</head>
+<body>
+  <header><img src="icons/icon32.png" alt=""><h1>מקליט יוטיוב</h1><span class="ver" id="ver"></span></header>
+  <div id="title"></div>
+  <div class="row">
+    <label for="bitrate">איכות MP3:</label>
+    <select id="bitrate">
+      <option value="128">128 - קובץ קטן</option>
+      <option value="192">192 - רגיל (מומלץ)</option>
+      <option value="320">320 - איכות גבוהה</option>
+    </select>
+  </div>
+  <button id="mp3">⚡ שמור MP3<small>מהיר</small></button>
+  <button id="original">⚡ שמור קובץ מקורי (WEBM)<small>הכי מהיר. ⚠️ לא נתמך בכל המכשירים</small></button>
+  <button id="video">🎬 שמור וידאו<small>לוקח כאורך הסרטון</small></button>
+  <button id="stop">עצור</button>
+  <div id="status"></div>
+  <div class="note">יש גם כפתור "הורדה" אדום בדף הסרטון עצמו, ליד "לייק" ו"שיתוף". אפשר לסגור את החלון הזה ולהמשיך לעבוד.</div>
+  <script src="popup.js"></script>
+</body>
+</html>
