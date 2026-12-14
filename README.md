@@ -1,139 +1,137 @@
-<div dir="rtl">
+# YouTube Recorder
 
-# 🔴 מקליט יוטיוב
+A Chrome extension that saves the currently open YouTube video as an **MP3**, as the **original audio file**, or as a **video**, directly from the browser.
+No additional software, no server and no extra installation required. Works on filtered internet connections (NetFree).
 
-תוסף לכרום ששומר את הסרטון הפתוח ביוטיוב כקובץ **MP3**, כ**קובץ מקורי** או כ**וידאו**, ישירות מהדפדפן.
-בלי תוכנות, בלי שרת ובלי התקנות נוספות. עובד גם באינטרנט מסונן (נטפרי).
-
-**גרסה נוכחית: 5.0**
+**Current version: 5.0**
 
 ---
 
-## מה התוסף יודע לעשות
+## Features
 
-**בוחרים איך להוריד:**
-- **קובץ MP3**: מתנגן בכל מכשיר. אפשר לבחור איכות: 128, 192 או 320.
-- **קובץ מקורי (WEBM)**: הכי מהיר ובאיכות מלאה, בלי המרה, אבל **לא נתמך בכל המכשירים**, כמו נגני MP3, רכב וטלפונים פשוטים. למכשירים כאלה בחרו MP3.
-- **וידאו**: שמירת הסרטון עם התמונה. לוקח כאורך הסרטון.
+**Choose how to download:**
+- **MP3**: Plays on any device. Selectable quality: 128, 192 or 320 kbps.
+- **Original file (WEBM)**: The fastest option, in full quality and without conversion. **Not supported on all devices**, such as MP3 players, car stereos and basic phones. For those devices, choose MP3.
+- **Video**: Saves the video including the picture. Takes as long as the video itself.
 
-**ועוד:**
-- **כפתור "הורדה" אדום ישירות בדף הסרטון**, ליד "לייק" ו"שיתוף".
-- **שמירה מהירה של שמע**: לפי מהירות האינטרנט, לא לפי אורך הסרטון.
-- **המרה מהירה ל-MP3** עם המנוע המקצועי LAME, בדף נפרד ובתהליך נפרד, כך שהדפדפן לא נתקע.
-- **ממשיך לעבוד גם כשעוברים ללשונית אחרת.**
-- **מדלג על פרסומות**: מחכה שפרסומת תסתיים, והיא לא נכנסת לקובץ.
-- **מחזיר את הסרטון למצבו**: בסוף השמירה הסרטון חוזר לאותה נקודה ולאותה עוצמת קול.
-- **שם קובץ לפי שם הסרטון.**
-- **לוח התקדמות בפינת הדף**, עם כפתור "עצור" שעובד בכל שלב.
-- **גיבוי אוטומטי**: אם השמירה המהירה לא מצליחה בסרטון מסוים, התוסף עובר לבד לשמירה רגילה.
+**Additional features:**
+- **Download button on the video page**, next to "Like" and "Share".
+- **Fast audio capture**: Limited by internet speed, not by the length of the video.
+- **Fast MP3 conversion** using the LAME encoder, running on a separate page and in a separate process so the browser stays responsive.
+- **Keeps working in background tabs.**
+- **Ad handling**: Waits for ads to finish; ads are not included in the file.
+- **Restores playback state**: When saving is complete, the video returns to the same position and volume.
+- **File named after the video title.**
+- **Progress panel** in the corner of the page, with a "Stop" button that works at every stage.
+- **Automatic fallback**: If fast capture fails for a specific video, the extension automatically switches to standard recording.
 
 ---
 
-## כמה זמן זה לוקח
+## Performance
 
-המדידות נעשו בבדיקות על נגן שמדמה את יוטיוב. הזמן בפועל תלוי במהירות האינטרנט ובמחשב.
+Measurements were taken in tests on a player that simulates YouTube. Actual times depend on internet speed and the computer.
 
-| מה שומרים | זמן משוער |
+| Task | Estimated time |
 |---|---|
-| שיר של 3 דקות, MP3 | כ-12 שניות |
-| 20 דקות, MP3 | כדקה וחצי |
-| קובץ מקורי | מהיר יותר מ-MP3, כי אין המרה |
-| וידאו | כאורך הסרטון |
+| 3-minute song, MP3 | About 12 seconds |
+| 20 minutes, MP3 | About 1.5 minutes |
+| Original file | Faster than MP3, since no conversion is needed |
+| Video | Same as the video length |
 
 ---
 
-## איך זה עובד
+## How It Works
 
-1. **קליטה:** יוטיוב שולח לנגן את השמע בחתיכות. התוסף קולט אותן בדרך לנגן. זה אותו מידע שהדפדפן כבר מקבל בצפייה רגילה, ולכן התוסף לא עוקף שום סינון: סרטון שהסינון לא אישר לא יורד.
-2. **האצה:** התוסף מנגן את הסרטון ברקע במהירות גבוהה, בלי קול ובאיכות תמונה נמוכה, כדי שהנגן יביא את כל השמע מהר.
-3. **המרה:** השמע עובר לדף נסתר של התוסף, ושם המנוע LAME (בגרסת WebAssembly) ממיר אותו ל-MP3. בקובץ מקורי השלב הזה מדולג.
-4. **שמירה:** הקובץ יורד לתיקיית ההורדות.
-
----
-
-## התקנה
-
-1. מורידים את קובץ ה-ZIP של התוסף מ-[Releases](../../releases/latest) ומחלצים אותו (קליק ימני ← "חלץ הכל").
-2. **חשוב:** מעבירים את התיקייה `youtube-recorder` למקום קבוע, למשל `C:\תוספים\youtube-recorder`, ולא משאירים אותה בתיקיית ההורדות.
-3. בכרום נכנסים לכתובת `chrome://extensions`.
-4. מפעילים למעלה מימין את **מצב מפתח**.
-5. לוחצים **טען פריט לא ארוז** ובוחרים את התיקייה `youtube-recorder`.
-6. מרעננים (F5) דפי יוטיוב שכבר היו פתוחים.
-
-## שימוש
-
-- בדף הסרטון לוחצים על הכפתור האדום **"הורדה"** ובוחרים סוג קובץ.
-- או לוחצים על סמל התוסף בסרגל של כרום. שם בוחרים גם את איכות ה-MP3.
-- ההתקדמות מוצגת בפינת הדף, והקובץ יורד לבד.
-
-## עדכון מגרסה קודמת
-
-מחליפים את הקבצים בתיקיית התוסף, לוחצים על חץ הרענון בכרטיס של התוסף ב-`chrome://extensions` ומרעננים את דף יוטיוב.
+1. **Capture:** YouTube delivers audio to the player in segments. The extension captures these segments on their way to the player. This is the same data the browser already receives during normal playback, so the extension does not bypass any filtering: a video that is not approved by the filter will not download.
+2. **Acceleration:** The extension plays the video in the background at high speed, muted and at low picture quality, so the player fetches all of the audio quickly.
+3. **Conversion:** The audio is passed to a hidden extension page, where the LAME encoder (WebAssembly build) converts it to MP3. This step is skipped for the original file option.
+4. **Saving:** The file is saved to the Downloads folder.
 
 ---
 
-## אם התוסף נעלם או הפסיק לעבוד
+## Installation
 
-- **"מצב מפתח" כבוי?** החל מכרום 133, תוסף שנטען מתיקייה מושבת כשמצב מפתח כבוי.
-- **התיקייה זזה או נמחקה?** כרום קורא את התוסף ישירות מהתיקייה. אם היא כבר לא שם, התוסף נעלם.
-- **הפתרון:** מפעילים את מצב מפתח ו/או טוענים שוב את התיקייה דרך "טען פריט לא ארוז". זה לוקח חצי דקה.
+1. Download the extension ZIP file from [Releases](../../releases/latest) and extract it (right-click, then "Extract All").
+2. **Important:** Move the `youtube-recorder` folder to a permanent location, for example `C:\Extensions\youtube-recorder`. Do not leave it in the Downloads folder.
+3. In Chrome, go to `chrome://extensions`.
+4. Turn on **Developer mode** in the top-right corner.
+5. Click **Load unpacked** and select the `youtube-recorder` folder.
+6. Refresh (F5) any YouTube pages that were already open.
+
+## Usage
+
+- On the video page, click the **Download** button and choose a file type.
+- Alternatively, click the extension icon in the Chrome toolbar. The MP3 quality can also be selected there.
+- Progress is shown in the corner of the page, and the file downloads automatically.
+
+## Updating from a Previous Version
+
+Replace the files in the extension folder, click the reload arrow on the extension card in `chrome://extensions`, and refresh the YouTube page.
 
 ---
 
-## מגבלות
+## Troubleshooting
 
-- סרטון אחד בכל פעם. עדיין אין הורדה של פלייליסט שלם.
-- וידאו נשמר בזמן אמת, כלומר כאורך הסרטון.
-- התוסף לא נמצא בחנות של כרום, ולכן מתקינים אותו דרך "מצב מפתח".
+If the extension disappears or stops working:
+
+- **Is Developer mode turned off?** Starting with Chrome 133, extensions loaded from a folder are disabled when Developer mode is off.
+- **Was the folder moved or deleted?** Chrome reads the extension directly from its folder. If the folder is no longer there, the extension is removed.
+- **Solution:** Turn on Developer mode and/or reload the folder using "Load unpacked". This takes about half a minute.
 
 ---
 
-## היסטוריית גרסאות
+## Limitations
+
+- One video at a time. Downloading an entire playlist is not yet supported.
+- Video is recorded in real time, so it takes as long as the video itself.
+- The extension is not available in the Chrome Web Store, so it is installed through Developer mode.
+
+---
+
+## Version History
 
 **5.0**
-- בחירה בין MP3 (באיכות 128, 192 או 320), קובץ מקורי ווידאו.
-- כפתור "הורדה" ישירות בדף הסרטון.
-- צריכת זיכרון נמוכה יותר: התוסף לא שומר בזיכרון סרטונים קודמים.
-- שם קובץ מדויק גם במעבר מהיר בין סרטונים.
-- הקלטות ארוכות במצב רגיל מומרות במנוע המהיר, בלי קריסות.
-- "עצור" עובד בכל שלב, כולל באמצע ההמרה.
-- תיקוני באגים ויציבות.
+- Choice between MP3 (128, 192 or 320 kbps), original file and video.
+- Download button directly on the video page.
+- Lower memory usage: previous videos are no longer kept in memory.
+- Accurate file names, even when switching quickly between videos.
+- Long recordings in standard mode are converted with the fast encoder, without crashes.
+- "Stop" works at every stage, including during conversion.
+- Bug fixes and stability improvements.
 
 **4.0**
-- מנוע המרה מהיר (LAME ב-WebAssembly) בדף נפרד. מהיר בערך פי 15, ולא מואט כשהלשונית ברקע.
-- לוגו חדש.
+- Fast conversion engine (LAME in WebAssembly) on a separate page. Roughly 15 times faster, and not slowed down when the tab is in the background.
+- New logo.
 
 **3.x**
-- שמירת שמע מהירה, לפי מהירות האינטרנט ולא לפי אורך הסרטון.
+- Fast audio capture, limited by internet speed rather than video length.
 
 **2.0**
-- הקלטה מתוך הדפדפן, בלי שרת ובלי תוכנות.
+- Recording from within the browser, with no server or additional software.
 
 ---
 
-## קבצי התוסף
+## Project Files
 
-כל קבצי התוסף נמצאים בתיקייה [`youtube-recorder`](youtube-recorder).
+All extension files are located in the [`youtube-recorder`](youtube-recorder) folder.
 
-| קובץ | תפקיד |
+| File | Purpose |
 |---|---|
-| `manifest.json` | הגדרות התוסף |
-| `popup.html`, `popup.js` | החלון שנפתח בלחיצה על סמל התוסף |
-| `content.js` | כפתור ההורדה בדף, לוח ההתקדמות והשמירה הרגילה |
-| `fast.js` | השמירה המהירה: קליטת השמע מהנגן |
-| `converter.html`, `converter.js`, `encoder-worker.js` | דף ההמרה הנסתר והתהליך שממיר ל-MP3 |
-| `WasmMediaEncoder.min.js`, `mp3.wasm` | מנוע ה-MP3 (LAME) |
-| `lame.js` | מנוע MP3 לגיבוי |
-| `icons/` | הלוגו |
-| `licenses/` | רישיונות הרכיבים בקוד פתוח |
+| `manifest.json` | Extension configuration |
+| `popup.html`, `popup.js` | The window that opens when clicking the extension icon |
+| `content.js` | Download button on the page, progress panel and standard recording |
+| `fast.js` | Fast capture of audio from the player |
+| `converter.html`, `converter.js`, `encoder-worker.js` | Hidden conversion page and the MP3 encoding process |
+| `WasmMediaEncoder.min.js`, `mp3.wasm` | MP3 encoder (LAME) |
+| `lame.js` | Fallback MP3 encoder |
+| `icons/` | Extension icons |
+| `licenses/` | Licenses of the open-source components |
 
-## רישיונות
+## Licenses
 
-התוסף משתמש ברכיבים בקוד פתוח:
-- **wasm-media-encoders** (רישיון MIT)
-- **LAME** (רישיון LGPL)
-- **lamejs** (רישיון LGPL-3.0)
+This extension uses the following open-source components:
+- **wasm-media-encoders** (MIT License)
+- **LAME** (LGPL)
+- **lamejs** (LGPL-3.0)
 
-פרטים מלאים נמצאים בתיקייה `licenses`. **אין למחוק אותה כשמפיצים את התוסף.**
-
-</div>
+Full license texts are included in the `licenses` folder. **This folder must be included when distributing the extension.**
